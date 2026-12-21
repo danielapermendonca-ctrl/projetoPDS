@@ -98,20 +98,11 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-folder = Path(__file__).parent
-csv_path = folder / "datasets" / "artist_streams_full.csv"
-if not csv_path.is_file():
-    csv_path = folder / "artist_streams_full.csv"
-if not csv_path.is_file():
-    st.error("Place artist_streams_full.csv next to this Python file or in the datasets folder.")
-    st.stop()
-
-df = pd.read_csv(csv_path, sep=",")
+df = pd.read_csv("datasets/artist_streams_full.csv", sep=",")
 
 # Wikipedia link of each artist (from the coordinates dataset)
-wiki = pd.read_csv(csv_path.parent / "artist_streams_coordinates.csv", sep=",")
+wiki = pd.read_csv("datasets/artist_streams_coordinates.csv", sep=",")
 df = df.merge(wiki[["Artist ID", "Wikipedia URL"]], on="Artist ID", how="left")
-
 # Keep only the video in each YouTube link (drop the "&list=..." playlist part)
 for i in range(1, 4):
     df[f"Top Song {i} Video"] = df[f"Top Song {i} Video"].str.split("&").str[0]
