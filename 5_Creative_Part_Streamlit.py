@@ -108,6 +108,9 @@ if not csv_path.is_file():
 
 df = pd.read_csv(csv_path, sep=",")
 
+wiki = pd.read_csv("datasets/artist_streams_coordinates.csv", sep=",")
+df = df.merge(wiki[["Artist ID", "Wikipedia URL"]], on="Artist ID", how="left")
+
 # Keep only the video in each YouTube link (drop the "&list=..." playlist part)
 for i in range(1, 4):
     df[f"Top Song {i} Video"] = df[f"Top Song {i} Video"].str.split("&").str[0]
@@ -246,12 +249,13 @@ def tracks_html(artist):
 
 
 def artist_card(n, artist):
-    """One card. The photo (circle) sits above the card; card 0 (first recommendation) is the biggest."""
-    # Click the photo to open Wikipedia
+    """One card. The photo (circle) sits above the card; first recommendation's card is the biggest."""
+    # Click the photo to open the artist's page on Wikipedia
     query = urlencode({"title": "Special:Search", "search": artist["name"]})
-    wikipedia = "https://en.wikipedia.org/w/index.php?" + query
-    st.markdown(f"<div class='podium'><a class='photo p{n}' href='{wikipedia}' target='_blank' "
-                f"title='Open on Wikipedia'><img src='{artist['image_url']}'></a></div>",
+    has_link = pd.notna(artist["Wikipedia URL"])
+    link = artist["Wikipedia URL"]
+    st.markdown(f"<div class='podium'><a class='photo p{n}' href='{link}' target='_blank' "
+                f"><img src='{artist['image_url']}'></a></div>",
                 unsafe_allow_html=True)
 
     with st.container(key=f"card{n}"):
