@@ -1,5 +1,4 @@
 # READ ME FILE
-## 1. Group members
 
 **Group 10**
 
@@ -14,7 +13,7 @@ Sheila Manuel - 20251296
 
 - **artist_streams** - original dataset.
 - **artist_streams_clean** - cleaned dataset, without duplicates or missing values.
-- **artist_streams_coordinates** - adds 3 new variables "Longitude", "Latitude" and "Birthplace", used in the maps.
+- **artist_streams_coordinates** - adds 4 new variables, wikipedia links, "Longitude", "Latitude" and "Birthplace".
 - **artist_streams_full** - adds, through web scraping, the top 3 Spotify songs of each artist (name, streams and YouTube link) and the artist's image.
 ## 3. Information of each notebook
 ### 1. Dataset Cleaning
@@ -24,7 +23,7 @@ This notebook prepares the original dataset, *artist_streams.csv*, for the analy
 * Removal of constant features
 * Removal of duplicated and empty rows
 * Treatment of missing values
-* Reduce memory usage
+* Change of data types to reduce memory usage
 * Export of the clean dataset as a new dataset
 ### 2. Dataset Analysis
 
@@ -37,9 +36,11 @@ This notebook answers the project questions using the clean dataset, *artist_str
 Each answer is supported by visualisations made with Matplotlib and Plotly, followed by a conclusion.
 ### 3. Building Interactive Maps
 
-This notebook starts with **web scraping** to collect the birthplace of each artist and its coordinates (latitude and longitude). This information is saved in *artist_streams_coordinates*.
+This notebook starts with **web scraping** to collect the wikipedia links, birthplace of each artist and its coordinates (latitude and longitude). This information is saved in *artist_streams_coordinates*.
 
 With these coordinates, **interactive maps** were built to show where the artists come from and how streams and genres are distributed across the world.
+
+The wikipedia links will be used later on in the streamlit application. 
 ### 4. Data Science In Action
 
 This notebook is the first part of the creative component of the project.
@@ -49,21 +50,22 @@ It uses **web scraping** with Selenium and BeautifulSoup to collect, for each of
 * the link to the **YouTube** music video of each of these songs;
 * the link to the artist's image on Spotify.
 
-All this information is saved in a new dataset, *artist_streams_full.csv*, so the application can use it directly without repeating the web scraping, which takes a long time.
+All this information is saved in a new dataset, *artists_dataset_full.csv*, so the application can use it directly without repeating the web scraping, which takes a long time.
 
 The notebook also defines the logic of the recommendation system. Each artist gets points according to the user's preferences (genre, language, era, artist type and sex), and the system returns 3 recommendations: the most listened, hidden gems (fewer streams) or random artists.
 ### 5. Streamlit application
 
-This file, *5_Creative_Part_Streamlit.py*, contains the code of the creative part of the project: a **Streamlit** web application that uses the dataset *artist_streams_full.csv*. The user can:
+The file, *5_Creative_Part_Streamlit.py*, contains the code of the creative part of the project: a **Streamlit** web application that uses two datasets. From *artist_streams_full.csv*, it takes the artist's photo, the top 3 songs, their number of streams of spotify and the links to the YouTube music videos. From *artist_streams_coordinates.csv*, it only takes the link of the artist's Wikipedia page.
+
+The user can:
 * **search** for an artist or a song and see the artist's top 3 songs, with their streams and YouTube music videos;
 * **answer a short questionnaire** (genre, language, artist type, sex, era and type of recommendation) and get **3 artist recommendations**, based on the artists available in the dataset;
-* open the **profile** of each artist, with total streams, ranking position and the top 3  music videoclips.
-
+* open the **profile** of each artist, with total streams, ranking position and the top 3 music videos;
+* click on the artist's photo to open their **Wikipedia page**.
 
 To make the application available online, an account was created on **Streamlit Community Cloud** and connected to the group's **GitHub** repository, where the code and the datasets are stored. The application was then deployed from that repository, so anyone can open it through the link, without installing anything. Whenever the code is updated on GitHub, the online application is also updated.
 
-
-The app should be open through the link: 
+The app can be opened through the link:
 
 **https://creative-part-project.streamlit.app/**
 ## 4. How to run the project
