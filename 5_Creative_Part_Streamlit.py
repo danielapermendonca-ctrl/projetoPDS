@@ -106,7 +106,7 @@ if not csv_path.is_file():
     st.error("Place artists_datset_full.csv next to this Python file or in the datasets folder.")
     st.stop()
 
-df = pd.read_csv(csv_path, sep=",")
+df = pd.read_csv(csv_path, sep=";")
 
 # Keep only the video in each YouTube link (drop the "&list=..." playlist part)
 for i in range(1, 4):
