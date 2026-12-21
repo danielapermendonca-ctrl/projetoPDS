@@ -280,7 +280,7 @@ def show_results(profiles, title):
     text(f"<b>{title}</b>", size=26, align="center")
     st.write("")
 
-        # Up to 3 cards, centred. With 3 results: podium order (2nd, 1st, 3rd)
+    # Up to 3 cards, centred. With 3 results: podium order (2nd, 1st, 3rd)
     if len(profiles) == 3:
         cards = st.columns([1, 1.4, 1], gap="medium")
         order = [1, 0, 2]
