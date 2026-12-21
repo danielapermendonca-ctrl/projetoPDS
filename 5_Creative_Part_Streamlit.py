@@ -191,7 +191,6 @@ def artist_profile(row):
 
 
 # 5. Search bar and recommendations
-
 def make_catalog(data):
     catalog = []
     for position in range(len(data)):
@@ -337,12 +336,12 @@ def artist_page(artist):
             st.caption("Music video unavailable")
 
 def app():
-    # Artist page: stays open until the user clicks Back to results.
+    # Artist page: stays open until the user clicks Back to results
     if "artist" in st.session_state:
         artist_page(st.session_state["artist"])
         return
 
-    # Keep the same results until the user clicks Back, even in Random mode.
+    # Keep the same results until the user clicks Back, even in Random mode
     if "results" in st.session_state:
         show_results(*st.session_state["results"])
         return
@@ -385,7 +384,7 @@ def app():
         ]),
     ]
 
-    # The form sits in the middle of the page, like in Pygame
+    # The form sits in the middle of the page
     _, middle, _ = st.columns([1, 2, 1])
     with middle:
         st.write("")
@@ -410,7 +409,7 @@ def app():
         text("Or choose your preferences below", "grey", align="center")
         st.write("")
 
-        # Keep the answers when the user returns from the results screen.
+        # Keep the answers when the user returns from the results screen
         if "indices" not in st.session_state:
             st.session_state["indices"] = [0] * len(questions)
         indices = st.session_state["indices"]
