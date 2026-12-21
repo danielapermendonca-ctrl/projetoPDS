@@ -98,10 +98,10 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-df = pd.read_csv("artist_streams_full.csv", sep=",")
+df = pd.read_csv("datasets/artist_streams_full.csv", sep=",")
 
 # Wikipedia link of each artist (from the coordinates dataset)
-wiki = pd.read_csv("artist_streams_coordinates.csv", sep=",")
+wiki = pd.read_csv("datasets/artist_streams_coordinates.csv", sep=",")
 df = df.merge(wiki[["Artist ID", "Wikipedia URL"]], on="Artist ID", how="left")
 # Keep only the video in each YouTube link (drop the "&list=..." playlist part)
 for i in range(1, 4):
