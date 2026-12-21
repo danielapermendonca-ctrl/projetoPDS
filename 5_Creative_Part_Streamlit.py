@@ -101,9 +101,9 @@ st.markdown("""
 folder = Path(__file__).parent
 csv_path = folder / "datasets" / "artist_streams_full.csv"
 if not csv_path.is_file():
-    csv_path = folder / "artist_streams_full.csv.csv"
+    csv_path = folder / "artist_streams_full.csv"
 if not csv_path.is_file():
-    st.error("Place artist_streams_full.csv.csv next to this Python file or in the datasets folder.")
+    st.error("Place artist_streams_full.csv next to this Python file or in the datasets folder.")
     st.stop()
 
 df = pd.read_csv(csv_path, sep=",")
