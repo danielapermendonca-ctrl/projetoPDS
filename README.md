@@ -1,4 +1,6 @@
 # READ ME FILE
+**GitHub repository:** https://github.com/danielapermendonca-ctrl/projetoPDS
+## 1. Group members
 
 **Group 10**
 
@@ -10,6 +12,8 @@ Francisca Sousa - 20251342
 
 Sheila Manuel - 20251296
 ## 2. Datasets
+
+All datasets are stored in the datasets folder.
 
 - **artist_streams** - original dataset.
 - **artist_streams_clean** - cleaned dataset, without duplicates or missing values.
@@ -50,16 +54,14 @@ It uses **web scraping** with Selenium and BeautifulSoup to collect, for each of
 * the link to the **YouTube** music video of each of these songs;
 * the link to the artist's image on Spotify.
 
-All this information is saved in a new dataset, *artists_dataset_full.csv*, so the application can use it directly without repeating the web scraping, which takes a long time.
-
-The notebook also defines the logic of the recommendation system. Each artist gets points according to the user's preferences (genre, language, era, artist type and sex), and the system returns 3 recommendations: the most listened, hidden gems (fewer streams) or random artists.
+All this information is saved in a new dataset, *artist_streams_full.csv*, so the application can use it directly without repeating the web scraping, which takes a long time.
 ### 5. Streamlit application
 
-The file, *5_Creative_Part_Streamlit.py*, contains the code of the creative part of the project: a **Streamlit** web application that uses two datasets. From *artist_streams_full.csv*, it takes the artist's photo, the top 3 songs, their number of streams of spotify and the links to the YouTube music videos. From *artist_streams_coordinates.csv*, it only takes the link of the artist's Wikipedia page.
+The file, *5_Creative_Part_Streamlit.py*, contains the code of the creative part of the project: a **Streamlit** web application that uses two datasets. From *artist_streams_full.csv*, it takes the artist's photo, the top 3 songs, their number of streams on Spotify and the links to the YouTube music videos. From *artist_streams_coordinates.csv*, it only takes the link of the artist's Wikipedia page.
 
 The user can:
-* **search** for an artist or a song and see the artist's top 3 songs, with their streams and YouTube music videos;
-* **answer a short questionnaire** (genre, language, artist type, sex, era and type of recommendation) and get **3 artist recommendations**, based on the artists available in the dataset;
+* **search** for an artist and see their top 3 songs, with their streams and YouTube music videos;
+* **answer a short questionnaire** (genre, language, country, artist type, sex, era and type of recommendation) and get **3 artist recommendations**, based on the artists available in the dataset;
 * open the **profile** of each artist, with total streams, ranking position and the top 3 music videos;
 * click on the artist's photo to open their **Wikipedia page**.
 
