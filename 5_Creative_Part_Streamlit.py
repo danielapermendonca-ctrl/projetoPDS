@@ -99,14 +99,14 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 folder = Path(__file__).parent
-csv_path = folder / "datasets" / "artists_datset_full.csv"
+csv_path = folder / "datasets" / "artists_dataset_full.csv"
 if not csv_path.is_file():
-    csv_path = folder / "artists_datset_full.csv"
+    csv_path = folder / "artists_dataset_full.csv"
 if not csv_path.is_file():
-    st.error("Place artists_datset_full.csv next to this Python file or in the datasets folder.")
+    st.error("Place artists_dataset_full.csv next to this Python file or in the datasets folder.")
     st.stop()
 
-df = pd.read_csv(csv_path, sep=";")
+df = pd.read_csv(csv_path, sep=",")
 
 # Keep only the video in each YouTube link (drop the "&list=..." playlist part)
 for i in range(1, 4):
