@@ -284,13 +284,13 @@ def show_results(profiles, title):
     if len(profiles) == 3:
         cards = st.columns([1, 1.4, 1], gap="medium")
         order = [1, 0, 2]
-    elif len(profiles) == 1:
-        cards = [st.columns([1, 2, 1])[1]]  # one wide card in the middle
-        order = [0]
     else:
         space = (3 - len(profiles)) / 2
         cards = st.columns([space] + [1] * len(profiles) + [space], gap="medium")[1:-1]
         order = range(len(profiles))
+    for column, n in zip(cards, order):
+        with column:
+            artist_card(n, profiles[n])
 
 
 def millions(x):
