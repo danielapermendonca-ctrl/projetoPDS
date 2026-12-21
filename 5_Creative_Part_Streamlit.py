@@ -110,7 +110,7 @@ df = pd.read_csv(csv_path, sep=",")
 
 # Wikipedia link of each artist (from the coordinates dataset)
 wiki = pd.read_csv(csv_path.parent / "artist_streams_coordinates.csv", sep=",")
-wiki = wiki[["Artist ID", "Wikipedia URL"]]
+wiki = wiki[["Artist ID", "Wikipedia URL"]].drop_duplicates("Artist ID")
 df = df.merge(wiki, on="Artist ID", how="left")
 
 # Keep only the video in each YouTube link (drop the "&list=..." playlist part)
