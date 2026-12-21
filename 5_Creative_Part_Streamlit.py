@@ -9,7 +9,7 @@ import plotly.express as px
 
 
 # 1. Load the dataset
-st.set_page_config(page_title="Music Discovery System", page_icon="", layout="wide")
+st.set_page_config(page_title="Music Discovery System", page_icon="🎵", layout="wide")
 
 heights = [12, 30, 50, 69, 84, 91, 90, 80, 61, 37, 12, 35, 53, 64, 67, 62, 53, 42, 30, 20,
            12, 18, 22, 26, 30, 33, 36, 37, 34, 25]
@@ -108,8 +108,10 @@ if not csv_path.is_file():
 
 df = pd.read_csv(csv_path, sep=",")
 
-wiki = pd.read_csv("datasets/artist_streams_coordinates.csv", sep=",")
-df = df.merge(wiki[["Artist ID", "Wikipedia URL"]], on="Artist ID", how="left")
+# Wikipedia link of each artist (from the coordinates dataset)
+wiki = pd.read_csv(csv_path.parent / "artist_streams_coordinates.csv", sep=",")
+wiki = wiki[["Artist ID", "Wikipedia URL"]]
+df = df.merge(wiki, on="Artist ID", how="left")
 
 # Keep only the video in each YouTube link (drop the "&list=..." playlist part)
 for i in range(1, 4):
@@ -177,6 +179,9 @@ def heading(found, genre=None):
 def artist_profile(row):
     tracks = []
     for i in range(1, 4):
+        # Skip songs that the web scraping could not get
+        if pd.isna(row[f"Top Song {i}"]) or pd.isna(row[f"Top Song {i} Streams"]):
+            continue
         title = row[f"Top Song {i}"]
         streams = int(row[f"Top Song {i} Streams"])
         video = row[f"Top Song {i} Video"]
@@ -190,6 +195,7 @@ def artist_profile(row):
         "type": row["Artist Type"],
         "country": row["Country of Origin"],
         "image_url": row["Artist Image"],
+        "wikipedia": row["Wikipedia URL"],
         "tracks": tracks,
     }
 
@@ -250,13 +256,13 @@ def tracks_html(artist):
 
 def artist_card(n, artist):
     """One card. The photo (circle) sits above the card; first recommendation's card is the biggest."""
-    # Click the photo to open the artist's page on Wikipedia
-    query = urlencode({"title": "Special:Search", "search": artist["name"]})
-    has_link = pd.notna(artist["Wikipedia URL"])
-    link = artist["Wikipedia URL"]
-    st.markdown(f"<div class='podium'><a class='photo p{n}' href='{link}' target='_blank' "
-                f"><img src='{artist['image_url']}'></a></div>",
-                unsafe_allow_html=True)
+    # Click the photo to open the artist's Wikipedia page
+    photo = f"<img src='{artist['image_url']}'>"
+    if pd.notna(artist["wikipedia"]):
+        photo = f"<a class='photo p{n}' href='{artist['wikipedia']}' target='_blank'>{photo}</a>"
+    else:
+        photo = f"<span class='photo p{n}'>{photo}</span>"
+    st.markdown(f"<div class='podium'>{photo}</div>", unsafe_allow_html=True)
 
     with st.container(key=f"card{n}"):
         text(f"<b>{artist['name']}</b>", size=30 if n == 0 else 24, align="center")
