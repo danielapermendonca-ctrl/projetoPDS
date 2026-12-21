@@ -1,5 +1,5 @@
 # READ ME FILE
-**GitHub repository:** https://github.com/danielapermendonca-ctrl/projetoPDS
+
 ## 1. Group members
 
 **Group 10**
